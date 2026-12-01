@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>车型对比 · 踏一谙田的车信息库</title>
+<meta name="description" content="选择多款车型，按全部参数与配置逐项横向对比。">
+<link rel="canonical" href="https://car.pages.dev/">
+<meta property="og:title" content="车型对比 · 踏一谙田的车信息库">
+<meta property="og:description" content="选择多款车型，按全部参数与配置逐项横向对比。">
+<meta property="og:url" content="https://car.pages.dev/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="compare" data-asof="2026-11-22">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">踏一谙田的车信息库</a>
+    <nav class="nav"><a href="/">首页</a></nav>
+  </div>
+</header>
+<nav class="tabbar" aria-label="模块切换"><div class="wrap tabbar-inner"><a class="tab tab-link" href="/?tab=latest">最新发布</a><a class="tab tab-link" href="/?tab=filter">按条件筛选</a><a class="tab tab-link active" href="/compare.html" aria-current="page">车型对比</a></div></nav>
+<main class="wrap">
+<section class="hero">
+  <h1>车型对比</h1>
+  <p class="lead">点击“添加车辆”，依次选择品牌、车系、车型全称；可反复添加多款，点击“确认对比”后横向列出全部参数与配置。</p>
+</section>
+<section class="compare-picker">
+  <div class="filter-actions">
+    <button type="button" id="cmp-add">添加车辆</button>
+    <button type="button" id="cmp-clear">清空对比</button>
+    <span class="count" id="cmp-count">已选 0 款 / 最多 6 款</span>
+  </div>
+  <div id="cmp-selected" class="compare-selected"></div>
+</section>
+<section id="compare-table" class="compare-table-wrap" hidden></section>
+<div id="cmp-modal" class="cmp-modal" hidden>
+  <div class="cmp-dialog" role="dialog" aria-modal="true" aria-labelledby="cmp-modal-title">
+    <button type="button" id="cmp-modal-close" class="cmp-close" aria-label="关闭">×</button>
+    <h2 id="cmp-modal-title">选择车型</h2>
+    <div class="cmp-cascade">
+      <div class="filter-field"><label for="cmp-brand">1. 品牌</label>
+        <input id="cmp-brand-q" type="search" placeholder="输入品牌名快速筛选，如 比亚迪" autocomplete="off">
+        <select id="cmp-brand"><option value="">请选择品牌</option></select>
+        <span class="field-hint">品牌按拼音 A-Z 排列</span></div>
+      <div class="filter-field"><label for="cmp-series">2. 车系</label>
+        <select id="cmp-series" disabled><option value="">请先选择品牌</option></select></div>
+      <div class="filter-field"><label for="cmp-model">3. 车型全称</label>
+        <select id="cmp-model" disabled><option value="">请先选择车系</option></select></div>
+    </div>
+    <p id="cmp-preview" class="cmp-preview">请依次完成三级选择。</p>
+    <div class="filter-actions">
+      <button type="button" id="cmp-add-selected" disabled>添加到对比</button>
+      <button type="button" id="cmp-confirm">确认对比</button>
+    </div>
+  </div>
+</div>
+<noscript>
+  <section class="spec-group">
+    <h2>提示</h2>
+    <p>车型对比需要启用 JavaScript。未启用时可进入各车型详情页查看完整参数。</p>
+  </section>
+</noscript>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>数据截至 2026-11-22 · 2017-2026 年国内外发布车型</p>
+    <p>数据整理自公开信息，以厂商官方发布为准；缺失参数显示"暂无数据"，不做推测。</p>
+  </div>
+</footer>
+<script src="/assets/compare.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-11-22",
+  "asof": "2026-11-22",
+  "count": 6088,
+  "note": "全量车型数据按发布年份分片存储，逐片读取；字段与 cars.csv 表头一致。",
+  "shards": [
+    {
+      "year": "2026",
+      "path": "/data/cars/2026.json",
+      "count": 483,
+      "bytes": 2283337
+    },
+    {
+      "year": "2025",
+      "path": "/data/cars/2025.json",
+      "count": 350,
+      "bytes": 1548291
+    },
+    {
+      "year": "2024",
+      "path": "/data/cars/2024.json",
+      "count": 703,
+      "bytes": 3042165
+    },
+    {
+      "year": "2023",
+      "path": "/data/cars/2023.json",
+      "count": 605,
+      "bytes": 2621632
+    },
+    {
+      "year": "2022",
+      "path": "/data/cars/2022.json",
+      "count": 751,
+      "bytes": 3241327
+    },
+    {
+      "year": "2021",
+      "path": "/data/cars/2021.json",
+      "count": 715,
+      "bytes": 3091608
+    },
+    {
+      "year": "2020",
+      "path": "/data/cars/2020.json",
+      "count": 636,
+      "bytes": 2739022
+    },
+    {
+      "year": "2019",
+      "path": "/data/cars/2019.json",
+      "count": 708,
+      "bytes": 3052595
+    },
+    {
+      "year": "2018",
+      "path": "/data/cars/2018.json",
+      "count": 573,
+      "bytes": 2449556
+    },
+    {
+      "year": "2017",
+      "path": "/data/cars/2017.json",
+      "count": 564,
+      "bytes": 2412642
+    }
+  ]
+}

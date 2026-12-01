@@ -1,0 +1,177 @@
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-soft: #f0f4fa;
+  --text: #182230;
+  --muted: #5c6b80;
+  --line: #dce3ed;
+  --accent: #2563eb;
+  --accent-soft: #e8f0ff;
+  --green: #0f9d6b;
+  --orange: #d97706;
+  --shadow: 0 1px 3px rgba(18, 38, 63, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+.brand { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: .02em; }
+.nav { display: flex; gap: 20px; }
+.nav a { color: var(--muted); font-size: 14px; }
+
+.tabbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.tabbar-inner { display: flex; gap: 8px; overflow-x: auto; }
+.tab {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 13px 18px; font-size: 15px; font-weight: 600; white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+.tab:hover { color: var(--accent); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.hero { padding: 28px 0 18px; }
+.hero h1 { margin: 0 0 8px; font-size: 27px; letter-spacing: -.02em; }
+.lead { margin: 0; color: var(--muted); font-size: 15px; }
+.pane { padding-bottom: 40px; }
+.pane-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 8px 0 14px; }
+.pane-head h2 { margin: 0; font-size: 20px; }
+.count { color: var(--muted); font-size: 13px; }
+
+.car-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.car-col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.car-col > h2 { margin: 0 0 4px; font-size: 18px; }
+.car-col .col-hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.car-card {
+  display: block; padding: 13px 14px; margin-bottom: 10px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--surface); color: var(--text); transition: border-color .15s, box-shadow .15s;
+}
+.car-card:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
+.car-card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+.car-card .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-pill { font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); }
+.tag-pill.price { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.tag-pill.key { background: #e8f7f1; color: var(--green); }
+.card-date { float: right; font-size: 12px; color: var(--muted); font-weight: 400; }
+.empty-note { padding: 24px; text-align: center; color: var(--muted); background: var(--surface-soft); border-radius: 8px; }
+
+.filter-panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.filter-field label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted); }
+.filter-field select, .filter-field input {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.brand-field input { margin-bottom: 6px; }
+.field-hint { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+#filter-apply { background: var(--accent); }
+.filter-actions { display: flex; align-items: center; gap: 14px; margin: 14px 0 18px; }
+.filter-actions button { padding: 7px 16px; border: 1px solid var(--accent); border-radius: 7px; background: var(--accent); color: #fff; cursor: pointer; font-size: 14px; }
+.filter-actions #filter-reset { background: var(--surface); color: var(--accent); }
+#filter-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+#filter-result .car-card { margin: 0; }
+
+.breadcrumb { padding: 18px 0 6px; color: var(--muted); font-size: 13px; }
+.breadcrumb span { margin: 0 6px; }
+.detail-hero { padding: 8px 0 18px; border-bottom: 1px solid var(--line); }
+.detail-hero h1 { margin: 0 0 8px; font-size: 26px; }
+.detail-meta, .detail-confidence { margin: 4px 0; color: var(--muted); }
+.detail-confidence strong { color: var(--green); }
+.spec-group { margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.spec-group h2 { margin: 0; padding: 12px 18px; background: var(--surface-soft); font-size: 15px; border-bottom: 1px solid var(--line); }
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.spec-item { padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.spec-item .label { display: block; font-size: 12px; color: var(--muted); }
+.spec-item .value { display: block; font-size: 14px; word-break: break-word; }
+.spec-item .value.missing { color: #98a4b5; }
+.sources-block, .notes-block, .disclaimer { margin: 20px 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.sources-block h2, .notes-block h2 { margin: 0 0 10px; font-size: 17px; }
+.source-list { margin: 0; padding-left: 20px; }
+.source-list li { margin-bottom: 7px; word-break: break-all; }
+.src-badge {
+  display: inline-block; margin-right: 7px; padding: 0 7px; border-radius: 999px;
+  font-size: 12px; line-height: 20px; vertical-align: 1px;
+  background: var(--surface-soft); color: var(--muted);
+}
+.src-official { background: #e8f7f1; color: var(--green); }
+.src-dongchedi { background: #fff1e6; color: #c2410c; }
+.src-autohome { background: var(--accent-soft); color: var(--accent); }
+.src-other { background: var(--surface-soft); color: var(--muted); }
+.source-note, .notes-block p, .disclaimer p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+.site-footer { margin-top: 30px; padding: 24px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; background: var(--surface); }
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 900px) {
+  .car-grid { grid-template-columns: 1fr; }
+  .filter-panel { grid-template-columns: repeat(2, 1fr); }
+  #filter-result { grid-template-columns: repeat(2, 1fr); }
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 14px; }
+  .filter-panel, #filter-result, .spec-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 22px; }
+}
+
+/* 最新发布：三列 + 全部车型 */
+.car-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.latest-actions { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.latest-actions button {
+  padding: 7px 16px; border: 1px solid var(--accent); border-radius: 7px;
+  background: var(--accent); color: #fff; cursor: pointer; font-size: 14px;
+}
+.tab-link { text-decoration: none; display: inline-block; line-height: 44px; }
+
+/* 车型对比 */
+.compare-picker { padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.compare-picker > label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+.compare-selected { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 28px; }
+body.modal-open { overflow: hidden; }
+.cmp-modal {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(18, 34, 48, .52);
+}
+.cmp-dialog {
+  position: relative; width: min(560px, 100%); max-height: 90vh; overflow-y: auto;
+  padding: 24px; background: var(--surface); border-radius: 14px; box-shadow: 0 18px 50px rgba(18,38,63,.24);
+}
+.cmp-dialog h2 { margin: 0 0 16px; font-size: 20px; }
+.cmp-close { position: absolute; top: 10px; right: 14px; border: 0; background: transparent; color: var(--muted); font-size: 24px; cursor: pointer; }
+.cmp-cascade { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.cmp-cascade select {
+  width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.cmp-cascade input { margin-bottom: 6px; }
+.cmp-cascade select:disabled { background: var(--surface-soft); color: #98a4b5; }
+.cmp-preview { margin: 14px 0 4px; padding: 10px 12px; border-radius: 8px; background: var(--surface-soft); color: var(--muted); font-size: 13px; }
+#cmp-add-selected { background: var(--green); border-color: var(--green); }
+#cmp-add-selected:disabled { background: #b9c2cf; border-color: #b9c2cf; cursor: default; }
+
+.compare-hint { color: var(--muted); font-size: 13px; }
+.compare-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px;
+  background: var(--accent-soft); color: var(--accent); border-radius: 999px; font-size: 13px;
+}
+.compare-chip button { border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 16px; line-height: 1; }
+.compare-table-wrap { margin: 20px 0 40px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.compare-table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 13px; }
+.compare-table th, .compare-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare-table thead th { position: sticky; top: 0; z-index: 2; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.compare-table .row-head { width: 180px; min-width: 140px; color: var(--muted); font-weight: 500; background: var(--surface-soft); }
+.compare-table .group-row th { background: #e6ecf6; color: var(--text); font-size: 14px; }
+.compare-table td.missing { color: #98a4b5; }
+
+@media (max-width: 900px) {
+  .car-grid-3 { grid-template-columns: 1fr; }
+}

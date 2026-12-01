@@ -1,0 +1,20 @@
+{
+  "site": "踏一谙田的车信息库",
+  "generated_at": "2026-11-22",
+  "asof": "2026-11-22",
+  "count": 6088,
+  "brands": 232,
+  "energy": {
+    "BEV": 989,
+    "EREV": 90,
+    "": 353,
+    "PHEV": 354,
+    "ICE": 4040,
+    "HEV": 243,
+    "FCEV": 19
+  },
+  "cars_data": {
+    "index": "/data/cars/index.json",
+    "shards": 10
+  }
+}

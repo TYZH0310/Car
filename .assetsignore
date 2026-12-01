@@ -1,0 +1,9 @@
+# Cloudflare 静态资源忽略清单：只发布站点产物，不上传版本库与仓库说明
+.git
+.git/**
+.github
+.assetsignore
+README.md
+# 旧版全量数据大文件（25 MiB，曾触发 Cloudflare 单文件上限），已改为 data/cars/ 年度分片
+data/cars.json
+data/cars.json.*
