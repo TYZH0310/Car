@@ -111,27 +111,17 @@
 
   var filterIds = ['brand', 'price', 'energy', 'body', 'eff', 'power', 'drive', 'date', 'q'];
 
-  // 品牌下拉：按拼音 A-Z 排序，文本输入框只过滤选项，不触发表格筛选
+  // 品牌：点击框在下方弹出列表，搜索框在列表最上方；拼音 A-Z 排序，仅过滤选项不触发表格
   var brandSelect = document.getElementById('f-brand');
   var brandQuery = document.getElementById('f-brand-q');
+  var brandTrigger = document.getElementById('f-brand-trigger');
+  var brandValue = document.getElementById('f-brand-value');
+  var brandDrop = document.getElementById('f-brand-dropdown');
+  var brandList = document.getElementById('f-brand-options');
   var brandChoices = brandSelect ? Array.prototype.map.call(brandSelect.options, function (opt) {
     return { value: opt.value, text: opt.textContent };
   }).filter(function (item) { return item.value !== ''; }) : [];
   var collator = new Intl.Collator('zh-CN');
-
-  function rebuildBrandOptions(query) {
-    if (!brandSelect) return;
-    var current = brandSelect.value;
-    var q = (query || '').trim().toLowerCase();
-    var list = brandChoices.filter(function (item) {
-      return !q || item.text.toLowerCase().indexOf(q) >= 0 || item.value.toLowerCase().indexOf(q) >= 0;
-    }).sort(function (a, b) { return collator.compare(a.value, b.value); });
-    if (current && !list.some(function (item) { return item.value === current; })) current = '';
-    brandSelect.innerHTML = '<option value="">全部</option>' + list.map(function (item) {
-      return '<option value="' + escAttr(item.value) + '">' + escAttr(item.text) + '</option>';
-    }).join('');
-    brandSelect.value = current;
-  }
 
   function escAttr(value) {
     return String(value).replace(/[&<>"']/g, function (c) {
@@ -139,10 +129,88 @@
     });
   }
 
-  rebuildBrandOptions('');
-  if (brandQuery) brandQuery.addEventListener('input', function () {
-    rebuildBrandOptions(brandQuery.value);
+  function brandLabel(value) {
+    if (!value) return '全部';
+    for (var i = 0; i < brandChoices.length; i++) {
+      if (brandChoices[i].value === value) return brandChoices[i].text;
+    }
+    return value;
+  }
+
+  function renderBrandList(query) {
+    if (!brandList || !brandSelect) return;
+    var q = (query || '').trim().toLowerCase();
+    var current = brandSelect.value;
+    var list = brandChoices.filter(function (item) {
+      return !q || item.text.toLowerCase().indexOf(q) >= 0 || item.value.toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { return collator.compare(a.value, b.value); });
+    var html = '<button type="button" class="brand-option' + (current ? '' : ' selected') +
+      '" data-value="">全部</button>';
+    if (!list.length) {
+      html += '<div class="brand-empty">未找到匹配的品牌</div>';
+    } else {
+      html += list.map(function (item) {
+        return '<button type="button" class="brand-option' + (item.value === current ? ' selected' : '') +
+          '" data-value="' + escAttr(item.value) + '">' + escAttr(item.text) + '</button>';
+      }).join('');
+    }
+    brandList.innerHTML = html;
+    brandList.querySelectorAll('.brand-option').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        brandSelect.value = btn.getAttribute('data-value');
+        if (brandValue) brandValue.textContent = brandLabel(brandSelect.value);
+        closeBrandDrop();
+      });
+    });
+  }
+
+  // 同步原生 select 的选项与 URL 白名单，并刷新自定义列表
+  function rebuildBrandOptions(query) {
+    if (!brandSelect) return;
+    var current = brandSelect.value;
+    var q = (query || '').trim().toLowerCase();
+    var list = brandChoices.filter(function (item) {
+      return !q || item.text.toLowerCase().indexOf(q) >= 0 || item.value.toLowerCase().indexOf(q) >= 0;
+    });
+    if (current && !list.some(function (item) { return item.value === current; })) current = '';
+    brandSelect.innerHTML = '<option value="">全部</option>' + list.map(function (item) {
+      return '<option value="' + escAttr(item.value) + '">' + escAttr(item.text) + '</option>';
+    }).join('');
+    brandSelect.value = current;
+    if (brandValue) brandValue.textContent = brandLabel(current);
+    renderBrandList(query);
+  }
+
+  function openBrandDrop() {
+    if (!brandDrop) return;
+    renderBrandList(brandQuery ? brandQuery.value : '');
+    brandDrop.hidden = false;
+    if (brandTrigger) brandTrigger.setAttribute('aria-expanded', 'true');
+    if (brandQuery) brandQuery.focus();
+  }
+
+  function closeBrandDrop() {
+    if (!brandDrop) return;
+    brandDrop.hidden = true;
+    if (brandTrigger) brandTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  if (brandTrigger) brandTrigger.addEventListener('click', function () {
+    if (brandDrop && !brandDrop.hidden) closeBrandDrop(); else openBrandDrop();
   });
+  if (brandQuery) brandQuery.addEventListener('input', function () {
+    renderBrandList(brandQuery.value);
+  });
+  document.addEventListener('click', function (event) {
+    if (!brandDrop || brandDrop.hidden) return;
+    var combo = brandTrigger ? brandTrigger.parentNode : null;
+    if (combo && !combo.contains(event.target)) closeBrandDrop();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeBrandDrop();
+  });
+
+  rebuildBrandOptions('');
 
   var applyBtn = document.getElementById('filter-apply');
   if (applyBtn) applyBtn.addEventListener('click', function () { applyFilters(); });
@@ -172,18 +240,15 @@
   });
   if (brandQuery && params.get('bq')) {
     brandQuery.value = params.get('bq');
-    rebuildBrandOptions(brandQuery.value);
   }
+  rebuildBrandOptions(brandQuery ? brandQuery.value : '');
   selectTab(params.get('tab') || 'latest', true);
   applyFilters(true);
 
   window.addEventListener('popstate', function () {
     var p = new URLSearchParams(location.search);
     selectTab(p.get('tab') || 'latest', true);
-    if (brandQuery) {
-      brandQuery.value = p.get('bq') || '';
-      rebuildBrandOptions(brandQuery.value);
-    }
+    if (brandQuery) brandQuery.value = p.get('bq') || '';
     filterIds.forEach(function (key) {
       var el = document.getElementById('f-' + key);
       if (!el) return;
@@ -194,6 +259,7 @@
         el.value = p.get(key) || '';
       }
     });
+    rebuildBrandOptions(brandQuery ? brandQuery.value : '');
     applyFilters(true);
   });
 

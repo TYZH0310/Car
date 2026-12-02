@@ -71,7 +71,32 @@ a:hover { text-decoration: underline; }
   width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
   background: var(--surface); color: var(--text); font-size: 14px;
 }
-.brand-field input { margin-bottom: 6px; }
+/* 品牌：点击后在框下方弹出列表，搜索框位于列表最上方 */
+.brand-combo { position: relative; }
+.brand-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--text); font-size: 14px; text-align: left; cursor: pointer;
+}
+.brand-trigger:hover { border-color: var(--accent); }
+.brand-trigger .brand-caret { color: var(--muted); font-size: 12px; }
+.brand-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+body:not(.js) .brand-native { position: static; width: 100%; height: auto; opacity: 1; pointer-events: auto; }
+body:not(.js) .brand-trigger { display: none; }
+.brand-dropdown {
+  position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0;
+  padding: 8px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; box-shadow: 0 12px 30px rgba(18, 38, 63, .18);
+}
+.brand-dropdown input { margin-bottom: 6px; }
+.brand-options { max-height: 280px; overflow-y: auto; }
+.brand-option {
+  display: block; width: 100%; padding: 5px 8px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--text); font-size: 14px; text-align: left; cursor: pointer;
+}
+.brand-option:hover { background: var(--accent-soft); }
+.brand-option.selected { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.brand-empty { padding: 10px 8px; color: var(--muted); font-size: 13px; }
 .field-hint { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
 #filter-apply { background: var(--accent); }
 .filter-actions { display: flex; align-items: center; gap: 14px; margin: 14px 0 18px; }
