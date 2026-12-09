@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-02",
-  "asof": "2026-12-02",
-  "count": 6099,
+  "generated_at": "2026-12-09",
+  "asof": "2026-12-09",
+  "count": 6107,
   "note": "全量车型数据按发布年份分片存储，逐片读取；字段与 cars.csv 表头一致。",
   "shards": [
     {
       "year": "2026",
       "path": "/data/cars/2026.json",
-      "count": 494,
-      "bytes": 2343256
+      "count": 502,
+      "bytes": 2389168
     },
     {
       "year": "2025",
