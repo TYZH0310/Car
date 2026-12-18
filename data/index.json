@@ -1,12 +1,12 @@
 {
   "site": "踏一谙田的车信息库",
-  "generated_at": "2026-12-16",
-  "asof": "2026-12-16",
-  "count": 6132,
+  "generated_at": "2026-12-17",
+  "asof": "2026-12-17",
+  "count": 6142,
   "brands": 232,
   "energy": {
-    "BEV": 1007,
-    "EREV": 95,
+    "BEV": 1013,
+    "EREV": 99,
     "ICE": 4049,
     "PHEV": 365,
     "HEV": 244,
